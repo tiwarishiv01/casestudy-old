@@ -1,0 +1,68 @@
+<div class="inventory-container">
+  <h2>Inventory</h2>
+  <div *ngIf="error" class="inventory-error">{{ error }}</div>
+  <div *ngIf="loading" class="inventory-loading">Loading...</div>
+
+  <form [formGroup]="inventoryForm" (ngSubmit)="submit()" class="inventory-form">
+    <input formControlName="itemName" type="text" placeholder="Item Name" />
+    <input formControlName="quantity" type="number" placeholder="Quantity" />
+    <input formControlName="unitPrice" type="number" placeholder="Unit Price" />
+    <button type="submit" [disabled]="inventoryForm.invalid || loading">{{ isEdit ? 'Update' : 'Add' }} Item</button>
+    <button type="button" (click)="clearForm()" *ngIf="isEdit">Cancel</button>
+  </form>
+
+  <div class="inventory-search">
+    <input [(ngModel)]="searchId" name="searchId" type="text" placeholder="Search by ID" />
+    <button (click)="searchItem()" [disabled]="!searchId.trim()">Search</button>
+    <button (click)="clearSearch()" *ngIf="searchResult || error">Clear</button>
+  </div>
+
+  <div *ngIf="searchResult" class="inventory-search-result">
+    <h3>Search Result</h3>
+    <div class="inventory-card">
+      <div><b>ID:</b> {{ searchResult.id }}</div>
+      <div><b>Name:</b> {{ searchResult.itemName }}</div>
+      <div><b>Quantity:</b> {{ searchResult.quantity }}</div>
+      <div><b>Unit Price:</b> {{ searchResult.unitPrice | number:'1.2-2' }}</div>
+      <div><b>Created At:</b> {{ searchResult.createdAt | date:'yyyy-MM-dd' }}</div>
+      <button (click)="selectItem(searchResult)">Edit</button>
+      <button class="delete-btn" (click)="itemToDelete = searchResult">Delete</button>
+    </div>
+  </div>
+
+  <table class="inventory-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Quantity</th>
+        <th>Unit Price</th>
+        <th>Created At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of inventory">
+        <td>{{ item.id }}</td>
+        <td>{{ item.itemName }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.unitPrice | number:'1.2-2' }}</td>
+        <td>{{ item.createdAt | date:'yyyy-MM-dd' }}</td>
+        <td>
+          <button (click)="selectItem(item)">Edit</button>
+          
+          <button class="delete-btn" (click)="itemToDelete = item">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Confirmation Dialog -->
+  <div *ngIf="itemToDelete" class="inventory-confirm-overlay">
+    <div class="inventory-confirm-dialog">
+      <p>Are you sure you want to delete item <b>{{ itemToDelete.itemName }}</b>?</p>
+      <button (click)="confirmDelete()" class="delete-btn">Yes, Delete</button>
+      <button (click)="itemToDelete = null">Cancel</button>
+    </div>
+  </div>
+</div>

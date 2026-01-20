@@ -1,0 +1,16 @@
+<app-navbar *ngIf="!isAuthRoute && !router.url.startsWith('/auth') && router.url !== '/dashboard'" (logout)="onLogout()"></app-navbar>
+
+<!-- Main content wrapper for all routes except /auth -->
+<div *ngIf="!isAuthRoute && !router.url.startsWith('/auth'); else authLayout" class="container">
+  <router-outlet></router-outlet>
+</div>
+
+<!-- Auth layout (login/register) -->
+<ng-template #authLayout>
+  <div>
+    <router-outlet></router-outlet>
+  </div>
+</ng-template>
+
+<!-- Chatbot widget - appears on all pages except auth -->
+<app-chatbot *ngIf="!isAuthRoute && !router.url.startsWith('/auth')"></app-chatbot>

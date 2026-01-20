@@ -1,0 +1,15 @@
+namespace HotelSysAPI.src.Models.DTOs
+{
+    public class AuthRequestDto
+    {
+        public required string UserName { get; set; }
+        public required string Password { get; set; }
+    }
+
+    public class AuthResponseDto
+    {
+        public required string Token { get; set; }
+        public required string Role { get; set; }
+        public required string UserName { get; set; }
+    }
+}

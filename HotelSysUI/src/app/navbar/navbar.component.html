@@ -1,0 +1,25 @@
+<nav class="navbar navbar-expand-lg navbar-light dashboard-navbar mb-4">
+  <div class="container-fluid navbar-flex">
+    <!-- Brand/logo should not be a routerLink -->
+    <span class="navbar-brand dashboard-navbar-brand">
+      <span class="material-icons dashboard-navbar-logo">dashboard</span>
+      HotelSys
+    </span>
+    <div class="navbar-links-horizontal">
+      <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a class="nav-link" routerLink="/guest" routerLinkActive="active">Guests</a>
+      <a class="nav-link" routerLink="/room" routerLinkActive="active">Rooms</a>
+      <a class="nav-link" routerLink="/reservation" routerLinkActive="active">Reservations</a>
+      <a class="nav-link" routerLink="/staff" routerLinkActive="active">Staff</a>
+      <a class="nav-link" routerLink="/payment" routerLinkActive="active">Payments</a>
+      <a class="nav-link" routerLink="/bill" routerLinkActive="active">Bills</a>
+      <a class="nav-link" routerLink="/inventory" routerLinkActive="active">Inventory</a>
+    </div>
+    <div class="navbar-actions">
+      <button class="dashboard-btn dashboard-logout-btn" (click)="onLogout()" type="button">
+        <span class="material-icons">logout</span> Logout
+      </button>
+    </div>
+  </div>
+</nav>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">

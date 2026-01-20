@@ -1,0 +1,46 @@
+<div class="bill-container">
+  <h2>Bills</h2>
+  <div *ngIf="error" class="bill-error">{{ error }}</div>
+  <div *ngIf="loading" class="bill-loading">Loading...</div>
+
+  <form [formGroup]="billForm" (ngSubmit)="submit()" class="bill-form">
+    <input formControlName="reservationId" type="number" placeholder="Reservation ID" />
+    <input formControlName="amount" type="number" placeholder="Amount" />
+    <input formControlName="issueDate" type="date" placeholder="Issue Date" />
+    <button type="submit" [disabled]="billForm.invalid || loading">{{ isEdit ? 'Update' : 'Add' }} Bill</button>
+    <button type="button" (click)="clearForm()" *ngIf="isEdit">Cancel</button>
+  </form>
+
+  <table class="bill-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Reservation ID</th>
+        <th>Amount</th>
+        <th>Issue Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let bill of bills">
+        <td>{{ bill.id }}</td>
+        <td>{{ bill.reservationId }}</td>
+        <td>{{ bill.amount }}</td>
+        <td>{{ bill.issueDate | date:'yyyy-MM-dd' }}</td>
+        <td>
+          <button (click)="selectBill(bill)">Edit</button>
+          <button class="delete-btn" (click)="billToDelete = bill">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Confirmation Dialog -->
+  <div *ngIf="billToDelete" class="bill-confirm-overlay">
+    <div class="bill-confirm-dialog">
+      <p>Are you sure you want to delete bill #{{ billToDelete.id }}?</p>
+      <button (click)="confirmDelete()" class="delete-btn">Yes, Delete</button>
+      <button (click)="billToDelete = null">Cancel</button>
+    </div>
+  </div>
+</div>

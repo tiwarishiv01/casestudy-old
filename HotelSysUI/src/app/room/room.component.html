@@ -1,0 +1,68 @@
+<div class="room-container">
+  <h2>Rooms</h2>
+  <div *ngIf="error" class="room-error">{{ error }}</div>
+  <div *ngIf="loading" class="room-loading">Loading...</div>
+
+  <form [formGroup]="roomForm" (ngSubmit)="submit()" class="room-form">
+    <input formControlName="roomNumber" type="text" placeholder="Room Number" />
+    <input formControlName="type" type="text" placeholder="Type" />
+    <input formControlName="status" type="text" placeholder="Status" />
+    <input formControlName="price" type="number" placeholder="Price" />
+    <button type="submit" [disabled]="roomForm.invalid || loading">{{ isEdit ? 'Update' : 'Add' }} Room</button>
+    <button type="button" (click)="clearForm()" *ngIf="isEdit">Cancel</button>
+  </form>
+
+  <div class="room-search">
+    <input [(ngModel)]="searchId" name="searchId" type="text" placeholder="Search by ID" />
+    <button (click)="searchRoom()" [disabled]="!searchId.trim()">Search</button>
+    <button (click)="clearSearch()" *ngIf="searchResult || error">Clear</button>
+  </div>
+
+  <div *ngIf="searchResult" class="room-search-result">
+    <h3>Search Result</h3>
+    <div class="room-card">
+      <div><b>ID:</b> {{ searchResult.id }}</div>
+      <div><b>Room Number:</b> {{ searchResult.roomNumber }}</div>
+      <div><b>Type:</b> {{ searchResult.type }}</div>
+      <div><b>Status:</b> {{ searchResult.status }}</div>
+      <div><b>Price:</b> {{ searchResult.price | number:'1.2-2' }}</div>
+      <button (click)="selectRoom(searchResult)">Edit</button>
+      <button class="delete-btn" (click)="roomToDelete = searchResult">Delete</button>
+    </div>
+  </div>
+
+  <table class="room-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Room Number</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th>Price</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let room of rooms">
+        <td>{{ room.id }}</td>
+        <td>{{ room.roomNumber }}</td>
+        <td>{{ room.type }}</td>
+        <td>{{ room.status }}</td>
+        <td>{{ room.price | number:'1.2-2' }}</td>
+        <td>
+          <button (click)="selectRoom(room)">Edit</button>
+          <button class="delete-btn" (click)="roomToDelete = room">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Confirmation Dialog -->
+  <div *ngIf="roomToDelete" class="room-confirm-overlay">
+    <div class="room-confirm-dialog">
+      <p>Are you sure you want to delete room #<b>{{ roomToDelete.id }}</b>?</p>
+      <button (click)="confirmDelete()" class="delete-btn">Yes, Delete</button>
+      <button (click)="roomToDelete = null" class="cancel-btn">Cancel</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,587 @@
+/* Inventory Management Styling with Purple Theme */
+
+/* Main Container */
+.inventory-container {
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--primary-bg) 0%, var(--card-light) 100%);
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  position: relative;
+}
+
+.inventory-container::before {
+  content: '📦';
+  position: fixed;
+  top: 20%;
+  right: 5%;
+  font-size: 8rem;
+  opacity: 0.05;
+  z-index: 0;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Page Header */
+.inventory-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.inventory-header h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 50%, var(--secondary-bg) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 4px 8px rgba(164, 179, 196, 0.2);
+}
+
+.inventory-header p {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+/* Error and Loading States */
+.inventory-error {
+  background: var(--soft-bg);
+  color: var(--accent-color);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--accent-light);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-medium);
+  animation: shake 0.5s ease-in-out;
+}
+
+.inventory-loading {
+  background: var(--card-light);
+  color: var(--text-primary);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  font-weight: 500;
+  box-shadow: var(--shadow-light);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Inventory Form Styling */
+.inventory-form {
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-heavy);
+  border: 1px solid var(--border-light);
+  margin-bottom: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  align-items: end;
+  position: relative;
+}
+
+.inventory-form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-color) 0%, var(--accent-hover) 50%, var(--secondary-bg) 100%);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.inventory-form::after {
+  content: 'INVENTORY';
+  position: absolute;
+  top: 1rem;
+  right: 2rem;
+  color: rgba(164, 179, 196, 0.1);
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  transform: rotate(-15deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.inventory-form input {
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  background: var(--card-light);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-light);
+  font-family: inherit;
+  position: relative;
+  z-index: 1;
+}
+
+.inventory-form input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  background: var(--text-white);
+  box-shadow: 0 0 0 4px rgba(164, 179, 196, 0.15), var(--shadow-medium);
+  transform: translateY(-1px);
+}
+
+.inventory-form input[type="number"]:focus {
+  border-color: var(--accent-hover);
+  box-shadow: 0 0 0 4px rgba(177, 195, 214, 0.15), var(--shadow-medium);
+}
+
+.inventory-form input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.inventory-form button {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow-medium);
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.inventory-form button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.inventory-form button:hover::before {
+  left: 100%;
+}
+
+.inventory-form button[type="submit"] {
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+  color: var(--text-white);
+}
+
+.inventory-form button[type="submit"]:hover {
+  background: linear-gradient(135deg, var(--accent-hover) 0%, var(--secondary-bg) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(164, 179, 196, 0.4);
+}
+
+.inventory-form button[type="submit"]:disabled {
+  background: var(--border-medium);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-light);
+}
+
+.inventory-form button[type="submit"]:disabled::before {
+  display: none;
+}
+
+.inventory-form button[type="button"] {
+  background: linear-gradient(135deg, var(--secondary-bg) 0%, var(--primary-bg) 100%);
+  color: var(--text-white);
+}
+
+.inventory-form button[type="button"]:hover {
+  background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(176, 190, 197, 0.4);
+}
+
+/* Table Styling */
+.inventory-table {
+  width: 100%;
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-heavy);
+  border: 1px solid var(--border-light);
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.inventory-table::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-color) 0%, var(--accent-hover) 50%, var(--secondary-bg) 100%);
+  z-index: 1;
+}
+
+.inventory-table::after {
+  content: 'STOCK MANAGEMENT';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  color: rgba(164, 179, 196, 0.08);
+  font-size: 4rem;
+  font-weight: 900;
+  letter-spacing: 8px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.inventory-table thead {
+  background: linear-gradient(135deg, var(--primary-bg) 0%, var(--primary-light) 100%);
+  position: relative;
+  z-index: 1;
+}
+
+.inventory-table th {
+  padding: 1.5rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 1rem;
+  border-bottom: 2px solid var(--border-medium);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  position: relative;
+  background: var(--card-light);
+  backdrop-filter: blur(5px);
+}
+
+.inventory-table tbody tr {
+  transition: all 0.3s ease;
+  border-bottom: 1px solid var(--border-light);
+  position: relative;
+  z-index: 1;
+  background: var(--card-bg);
+}
+
+.inventory-table tbody tr:hover {
+  background: var(--card-light);
+  transform: scale(1.01);
+  box-shadow: var(--shadow-light);
+}
+
+.inventory-table td {
+  padding: 1.25rem 1rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-light);
+  position: relative;
+}
+
+/* Item ID Column */
+.inventory-table td:nth-child(1) {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: 'Courier New', monospace;
+  position: relative;
+  background: rgba(164, 179, 196, 0.15);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 1.1rem;
+}
+
+.inventory-table td:nth-child(1)::before {
+  content: '#';
+  color: var(--accent-color);
+  font-weight: 700;
+  margin-right: 0.25rem;
+}
+
+/* Item Name Column */
+.inventory-table td:nth-child(2) {
+  font-weight: 700;
+  color: var(--accent-hover);
+  font-size: 1.1rem;
+}
+
+/* Quantity Column */
+.inventory-table td:nth-child(3) {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: 'Courier New', monospace;
+  font-size: 1.1rem;
+  position: relative;
+  background: rgba(164, 179, 196, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+}
+
+.inventory-table td:nth-child(3)::after {
+  content: ' units';
+  color: var(--accent-color);
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-left: 0.25rem;
+}
+
+/* Last Updated Column */
+.inventory-table td:nth-child(4) {
+  color: var(--text-primary);
+  font-weight: 700;
+  background: rgba(164, 179, 196, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  font-family: 'Courier New', monospace;
+}
+
+.inventory-table td button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
+  margin: 0.125rem;
+}
+
+.inventory-table td button:first-of-type {
+  background: linear-gradient(135deg, var(--warning) 0%, var(--warning-dark) 100%);
+  color: var(--text-white);
+}
+
+.inventory-table td button:first-of-type:hover {
+  background: linear-gradient(135deg, var(--warning-dark) 0%, var(--warning) 100%);
+  transform: translateY(-1px);
+}
+
+.inventory-table td .delete-btn {
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+  color: var(--text-white);
+}
+
+.inventory-table td .delete-btn:hover {
+  background: linear-gradient(135deg, var(--accent-hover) 0%, var(--secondary-bg) 100%);
+  transform: translateY(-1px);
+}
+
+/* Confirmation Dialog */
+.inventory-confirm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(18, 18, 18, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s ease;
+}
+
+.inventory-confirm-dialog {
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 25px 50px rgba(18, 18, 18, 0.3);
+  border: 1px solid var(--border-light);
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  animation: slideIn 0.3s ease;
+  position: relative;
+}
+
+.inventory-confirm-dialog::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.inventory-confirm-dialog::after {
+  content: 'DELETE';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  color: rgba(164, 179, 196, 0.05);
+  font-size: 8rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.inventory-confirm-dialog h3 {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.inventory-confirm-dialog p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.inventory-confirm-dialog .delete-btn {
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+  color: var(--text-white);
+}
+
+.inventory-confirm-dialog .delete-btn:hover {
+  background: linear-gradient(135deg, var(--accent-hover) 0%, var(--secondary-bg) 100%);
+  transform: translateY(-2px);
+}
+
+.inventory-confirm-dialog button:not(.delete-btn) {
+  background: linear-gradient(135deg, var(--secondary-bg) 0%, var(--primary-bg) 100%);
+  color: var(--text-white);
+}
+
+.inventory-confirm-dialog button:not(.delete-btn):hover {
+  background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+  transform: translateY(-1px);
+}
+
+.inventory-confirm-dialog button {
+  padding: 0.75rem 1.5rem;
+  margin: 0 0.5rem;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Search and Filter Section */
+.inventory-search {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-medium);
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-light);
+}
+
+.inventory-search input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  background: var(--card-light);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-light);
+}
+
+.inventory-search input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  background: var(--text-white);
+  box-shadow: 0 0 0 4px rgba(164, 179, 196, 0.15), var(--shadow-medium);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { 
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .inventory-container {
+    padding: 1rem;
+  }
+  
+  .inventory-header h1 {
+    font-size: 2rem;
+  }
+  
+  .inventory-form {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+  
+  .inventory-table {
+    font-size: 0.9rem;
+  }
+  
+  .inventory-table th,
+  .inventory-table td {
+    padding: 0.75rem 0.5rem;
+  }
+}
+
+/* Low Stock Warning */
+.low-stock {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(234, 88, 12, 0.05) 100%);
+  border-left: 4px solid #F97316;
+}
+
+.low-stock .inventory-table td:nth-child(3) {
+  color: #EA580C;
+  font-weight: 800;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  75% { opacity: 0.5; }
+  100% { opacity: 1; }
+}

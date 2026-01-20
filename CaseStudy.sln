@@ -1,0 +1,28 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelSysAPI", "HotelSysAPI\HotelSysAPI.csproj", "{0E160C6C-F350-C85E-BA90-AD11F544F3B2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0E160C6C-F350-C85E-BA90-AD11F544F3B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E160C6C-F350-C85E-BA90-AD11F544F3B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E160C6C-F350-C85E-BA90-AD11F544F3B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E160C6C-F350-C85E-BA90-AD11F544F3B2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA0AACEF-FCCE-4130-B868-67632F8D9C80}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA0AACEF-FCCE-4130-B868-67632F8D9C80}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA0AACEF-FCCE-4130-B868-67632F8D9C80}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA0AACEF-FCCE-4130-B868-67632F8D9C80}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A0EE95F8-F6C2-4E56-AC9E-FEC9E21ABC96}
+	EndGlobalSection
+EndGlobal

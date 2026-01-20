@@ -1,0 +1,72 @@
+<div class="staff-container">
+  <h2>Staff</h2>
+  <div *ngIf="error" class="staff-error">{{ error }}</div>
+  <div *ngIf="loading" class="staff-loading">Loading...</div>
+
+  <form [formGroup]="staffForm" (ngSubmit)="submit()" class="staff-form">
+    <input formControlName="userId" type="number" placeholder="User ID" />
+    <input formControlName="name" type="text" placeholder="Name" />
+    <input formControlName="designation" type="text" placeholder="Designation" />
+    <input formControlName="email" type="email" placeholder="Email" />
+    <input formControlName="address" type="text" placeholder="Address" />
+    <button type="submit" [disabled]="staffForm.invalid || loading">{{ isEdit ? 'Update' : 'Add' }} Staff</button>
+    <button type="button" (click)="clearForm()" *ngIf="isEdit">Cancel</button>
+  </form>
+
+  <div class="staff-search">
+    <input [(ngModel)]="searchId" name="searchId" type="text" placeholder="Search by ID" />
+    <button (click)="searchStaff()" [disabled]="!searchId.trim()">Search</button>
+    <button (click)="clearSearch()" *ngIf="searchResult || error">Clear</button>
+  </div>
+
+  <div *ngIf="searchResult" class="staff-search-result">
+    <h3>Search Result</h3>
+    <div class="staff-card">
+      <div><b>ID:</b> {{ searchResult.id }}</div>
+      <div><b>User ID:</b> {{ searchResult.userId }}</div>
+      <div><b>Name:</b> {{ searchResult.name }}</div>
+      <div><b>Designation:</b> {{ searchResult.designation }}</div>
+      <div><b>Email:</b> {{ searchResult.email }}</div>
+      <div><b>Address:</b> {{ searchResult.address }}</div>
+      <button (click)="selectStaff(searchResult)">Edit</button>
+      <button class="delete-btn" (click)="staffToDelete = searchResult">Delete</button>
+    </div>
+  </div>
+
+  <table class="staff-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User ID</th>
+        <th>Name</th>
+        <th>Designation</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let staff of staffList">
+        <td>{{ staff.id }}</td>
+        <td>{{ staff.userId }}</td>
+        <td>{{ staff.name }}</td>
+        <td>{{ staff.designation }}</td>
+        <td>{{ staff.email }}</td>
+        <td>{{ staff.address }}</td>
+        <td>
+          <button (click)="selectStaff(staff)">Edit</button>
+          <button class="delete-btn" (click)="staffToDelete = staff">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Confirmation Dialog -->
+  <div *ngIf="staffToDelete" class="staff-confirm-overlay">
+    <div class="staff-confirm-dialog">
+      <p>Are you sure you want to delete staff #<b>{{ staffToDelete.id }}</b>?</p>
+      <button (click)="confirmDelete()" class="delete-btn">Yes, Delete</button>
+      <button (click)="staffToDelete = null">Cancel</button>
+    </div>
+  </div>
+</div>

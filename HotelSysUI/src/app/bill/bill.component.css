@@ -1,0 +1,605 @@
+/* Bill Component Styling */
+.bill-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--primary-bg);
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.bill-container h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  text-align: center;
+  letter-spacing: -0.5px;
+  position: relative;
+}
+
+.bill-container h2::after {
+  content: '🧾';
+  font-size: 1.5rem;
+  margin-left: 0.75rem;
+  opacity: 0.7;
+}
+
+/* Error and Loading States */
+.bill-error {
+  background: var(--soft-bg);
+  color: var(--accent-color);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--accent-light);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-medium);
+  animation: shake 0.5s ease-in-out;
+}
+
+.bill-loading {
+  background: linear-gradient(135deg, rgba(164, 179, 196, 0.15) 0%, rgba(177, 195, 214, 0.1) 100%);
+  color: var(--accent-color);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  border: 2px solid var(--border-medium);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Bill Form Styling */
+.bill-form {
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-heavy);
+  border: 1px solid var(--border-light);
+  margin-bottom: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  align-items: end;
+  position: relative;
+}
+
+.bill-form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-color) 0%, var(--primary-bg) 100%);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.bill-form::after {
+  content: 'INVOICE';
+  position: absolute;
+  top: 1rem;
+  right: 2rem;
+  color: rgba(164, 179, 196, 0.1);
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  transform: rotate(-15deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bill-form input {
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  background: var(--card-light);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-light);
+  font-family: inherit;
+  position: relative;
+  z-index: 1;
+}
+
+.bill-form input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  background: var(--text-white);
+  box-shadow: 0 0 0 4px rgba(164, 179, 196, 0.15), var(--shadow-medium);
+  transform: translateY(-1px);
+}
+
+.bill-form input[type="number"]:first-of-type:focus {
+  border-color: var(--accent-hover);
+  box-shadow: 0 0 0 4px rgba(177, 195, 214, 0.15), var(--shadow-medium);
+}
+
+.bill-form input[type="number"]:nth-of-type(2):focus {
+  border-color: var(--success);
+  box-shadow: 0 0 0 4px rgba(152, 251, 152, 0.15), var(--shadow-medium);
+}
+
+.bill-form input[type="date"] {
+  position: relative;
+  cursor: pointer;
+}
+
+.bill-form input[type="date"]::-webkit-calendar-picker-indicator {
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3e%3cpath fill='%23A4B3C4' d='M6 2a1 1 0 0 0-1 1v1H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1V3a1 1 0 1 0-2 0v1H7V3a1 1 0 0 0-1-1zM4 8h12v8H4V8z'/%3e%3c/svg%3e") no-repeat;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.bill-form input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.bill-form button {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow-medium);
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.bill-form button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.bill-form button:hover::before {
+  left: 100%;
+}
+
+.bill-form button[type="submit"] {
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+  color: var(--text-white);
+}
+
+.bill-form button[type="submit"]:hover {
+  background: linear-gradient(135deg, var(--accent-hover) 0%, var(--secondary-bg) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(164, 179, 196, 0.4);
+}
+
+.bill-form button[type="submit"]:disabled {
+  background: var(--border-medium);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-light);
+}
+
+.bill-form button[type="submit"]:disabled::before {
+  display: none;
+}
+
+.bill-form button[type="button"] {
+  background: linear-gradient(135deg, var(--secondary-bg) 0%, var(--primary-bg) 100%);
+  color: var(--text-white);
+}
+
+.bill-form button[type="button"]:hover {
+  background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(176, 190, 197, 0.4);
+}
+
+/* Table Styling */
+.bill-table {
+  width: 100%;
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-heavy);
+  border: 1px solid var(--border-light);
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.bill-table::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-color) 0%, var(--accent-hover) 50%, var(--secondary-bg) 100%);
+  z-index: 1;
+}
+
+.bill-table::after {
+  content: 'BILLING RECORDS';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  color: rgba(164, 179, 196, 0.08);
+  font-size: 4rem;
+  font-weight: 900;
+  letter-spacing: 8px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bill-table thead {
+  background: linear-gradient(135deg, var(--primary-bg) 0%, var(--primary-light) 100%);
+  position: relative;
+  z-index: 1;
+}
+
+.bill-table th {
+  padding: 1.5rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 1rem;
+  border-bottom: 2px solid var(--border-medium);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  position: relative;
+  background: var(--card-light);
+  backdrop-filter: blur(5px);
+}
+
+.bill-table tbody tr {
+  transition: all 0.3s ease;
+  border-bottom: 1px solid var(--border-light);
+  position: relative;
+  z-index: 1;
+  background: var(--card-bg);
+}
+
+.bill-table tbody tr:hover {
+  background: var(--card-light);
+  transform: scale(1.01);
+  box-shadow: var(--shadow-light);
+}
+
+.bill-table td {
+  padding: 1.25rem 1rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-light);
+  position: relative;
+}
+
+/* Bill ID Column */
+.bill-table td:nth-child(1) {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: 'Courier New', monospace;
+  position: relative;
+  background: rgba(164, 179, 196, 0.15);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 1.1rem;
+}
+
+.bill-table td:nth-child(1)::before {
+  content: '#';
+  color: var(--accent-hover);
+  font-weight: 700;
+  margin-right: 0.25rem;
+}
+
+/* Reservation ID Column */
+.bill-table td:nth-child(2) {
+  font-weight: 700;
+  color: var(--secondary-bg);
+  font-family: 'Courier New', monospace;
+}
+
+/* Amount Column */
+.bill-table td:nth-child(3) {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: 'Courier New', monospace;
+  font-size: 1.2rem;
+  position: relative;
+  padding: 0.75rem 1rem;
+}
+
+.bill-table td:nth-child(3)::before {
+  content: '$';
+  color: var(--success);
+  font-weight: 700;
+  margin-right: 0.25rem;
+}
+
+/* Issue Date Column */
+.bill-table td:nth-child(4) {
+  color: var(--text-primary);
+  font-weight: 700;
+  background: rgba(164, 179, 196, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  font-family: 'Courier New', monospace;
+}
+
+.bill-table td button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
+  margin: 0.125rem;
+}
+
+.bill-table td button:first-of-type {
+  background: linear-gradient(135deg, var(--warning) 0%, var(--warning-dark) 100%);
+  color: var(--text-white);
+}
+
+.bill-table td button:first-of-type:hover {
+  background: linear-gradient(135deg, var(--warning-dark) 0%, var(--warning) 100%);
+  transform: translateY(-1px);
+}
+
+.bill-table td .delete-btn {
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+  color: var(--text-white);
+}
+
+.bill-table td .delete-btn:hover {
+  background: linear-gradient(135deg, var(--accent-hover) 0%, var(--secondary-bg) 100%);
+  transform: translateY(-1px);
+}
+
+/* Confirmation Dialog */
+.bill-confirm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(18, 18, 18, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s ease;
+}
+
+.bill-confirm-dialog {
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 25px 50px rgba(18, 18, 18, 0.3);
+  border: 1px solid var(--border-light);
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  animation: slideIn 0.3s ease;
+  position: relative;
+}
+
+.bill-confirm-dialog::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.bill-confirm-dialog::after {
+  content: 'DELETE';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  color: rgba(220, 38, 38, 0.05);
+  font-size: 6rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bill-confirm-dialog p {
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+.bill-confirm-dialog button {
+  padding: 0.875rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0.5rem;
+  font-size: 1rem;
+  font-family: inherit;
+  position: relative;
+  z-index: 1;
+}
+
+.bill-confirm-dialog .delete-btn {
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+  color: var(--text-white);
+}
+
+.bill-confirm-dialog .delete-btn:hover {
+  background: linear-gradient(135deg, var(--accent-hover) 0%, var(--secondary-bg) 100%);
+  transform: translateY(-2px);
+}
+
+.bill-confirm-dialog button:not(.delete-btn) {
+  background: linear-gradient(135deg, var(--secondary-bg) 0%, var(--primary-bg) 100%);
+  color: var(--text-white);
+}
+
+.bill-confirm-dialog button:not(.delete-btn):hover {
+  background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+  transform: translateY(-2px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { 
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Invoice Styling Elements */
+.bill-form,
+.bill-table {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Professional Invoice Watermarks */
+@media print {
+  .bill-container {
+    background: white;
+  }
+  
+  .bill-form::after,
+  .bill-table::after {
+    opacity: 0.1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .bill-container {
+    padding: 1.5rem;
+  }
+  
+  .bill-form {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .bill-container {
+    padding: 1rem;
+  }
+  
+  .bill-container h2 {
+    font-size: 2rem;
+  }
+  
+  .bill-form {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+  
+  .bill-form::after {
+    font-size: 2rem;
+    top: 0.5rem;
+    right: 1rem;
+  }
+  
+  .bill-table {
+    font-size: 0.9rem;
+    overflow-x: auto;
+  }
+  
+  .bill-table::after {
+    font-size: 2rem;
+  }
+  
+  .bill-table th,
+  .bill-table td {
+    padding: 1rem 0.75rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .bill-container {
+    padding: 0.75rem;
+  }
+  
+  .bill-container h2 {
+    font-size: 1.75rem;
+  }
+  
+  .bill-form {
+    padding: 1rem;
+  }
+  
+  .bill-form::after {
+    font-size: 1.5rem;
+    top: 0.25rem;
+    right: 0.5rem;
+  }
+  
+  .bill-table {
+    font-size: 0.8rem;
+  }
+  
+  .bill-table::after {
+    font-size: 1.5rem;
+  }
+  
+  .bill-table th,
+  .bill-table td {
+    padding: 0.75rem 0.5rem;
+  }
+  
+  .bill-confirm-dialog {
+    padding: 2rem;
+    margin: 1rem;
+  }
+  
+  .bill-confirm-dialog::after {
+    font-size: 4rem;
+  }
+}

@@ -1,0 +1,75 @@
+<div class="guest-container">
+  <h2>Guests</h2>
+  <div *ngIf="error" class="guest-error">{{ error }}</div>
+  <div *ngIf="loading" class="guest-loading">Loading...</div>
+
+  <form [formGroup]="guestForm" (ngSubmit)="submit()" class="guest-form">
+    <input formControlName="name" type="text" placeholder="Name" />
+    <input formControlName="email" type="email" placeholder="Email" />
+    <input formControlName="phone" type="text" placeholder="Phone" />
+    <input formControlName="address" type="text" placeholder="Address" />
+    <select formControlName="gender">
+      <option value="" disabled selected>Gender</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+    <button type="submit" [disabled]="guestForm.invalid || loading">{{ isEdit ? 'Update' : 'Add' }} Guest</button>
+    <button type="button" (click)="clearForm()" *ngIf="isEdit">Cancel</button>
+  </form>
+
+  <div class="guest-search">
+    <input [(ngModel)]="searchName" name="searchName" type="text" placeholder="Search guest by name" />
+    <button (click)="searchGuest()" [disabled]="!searchName.trim()">Search</button>
+    <button (click)="clearSearch()" *ngIf="searchResult || error">Clear</button>
+  </div>
+
+  <div *ngIf="searchResult" class="guest-search-result">
+    <h3>Search Result</h3>
+    <div class="guest-card">
+      <div><b>Name:</b> {{ searchResult.name }}</div>
+      <div><b>Email:</b> {{ searchResult.email }}</div>
+      <div><b>Phone:</b> {{ searchResult.phone }}</div>
+      <div><b>Address:</b> {{ searchResult.address }}</div>
+      <div><b>Gender:</b> {{ searchResult.gender }}</div>
+      <button (click)="selectGuest(searchResult)">Edit</button>
+      <button class="delete-btn" (click)="guestToDelete = searchResult">Delete</button>
+    </div>
+  </div>
+
+  <table class="guest-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Gender</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let guest of guests">
+        <td>{{ guest.name }}</td>
+        <td>{{ guest.email }}</td>
+        <td>{{ guest.phone }}</td>
+        <td>{{ guest.address }}</td>
+        <td>{{ guest.gender }}</td>
+        <td>
+          <button (click)="selectGuest(guest)">Edit</button>
+          
+          <button class="delete-btn" (click)="guestToDelete = guest">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Confirmation Dialog -->
+  <div *ngIf="guestToDelete" class="guest-confirm-overlay">
+    <div class="guest-confirm-dialog">
+      <p>Are you sure you want to delete guest <b>{{ guestToDelete.name }}</b>?</p>
+      <button (click)="confirmDelete()" class="delete-btn">Yes, Delete</button>
+      <button (click)="guestToDelete = null">Cancel</button>
+    </div>
+  </div>
+</div>
